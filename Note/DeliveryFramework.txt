@@ -46,6 +46,12 @@ Delivery Framework
   Data flow
     This step is an optional way. However, if we design a system where it's an background thing and no customer facing.
     It is worth to have a short diagram about the data flow
+  High level design
+    The goal is to just get the simplest design down that satisfies your functional requirement first
+    Tell your interviewer upfront that you gonna get something done E2E first and then address its limitation via mydeep dive later
+    The easy way to do this is to endpoint by endpoint
+
+
 
 
 
