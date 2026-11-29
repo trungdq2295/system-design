@@ -1,0 +1,11 @@
+Non functional requirement
+  Every system should have durable, security, low latency and that's not really interesting in an interview
+  In an interview, what you want to do is identify like what's uniquely relevant and interesting to this particular question
+    It's like, what make this system unique challenging
+  We answer those question starting with CAP theorem
+    Are we going to prioritize availability or consistency?
+      We always refer availability over consistency
+      We only choose consistency when we should answer the question "does it matter that people see it immediately?"
+        Does every single read always need to read the latest read immediately after a write?
+  Try to not do back of envelop estimation in this stage
+    We only do it only when we need it
