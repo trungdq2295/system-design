@@ -8,4 +8,4 @@ Non functional requirement
       We only choose consistency when we should answer the question "does it matter that people see it immediately?"
         Does every single read always need to read the latest read immediately after a write?
   Try to not do back of envelop estimation in this stage
-    We only do it only when we need it
+    We only do it only when we need it before dive deep in high level system
