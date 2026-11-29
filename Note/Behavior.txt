@@ -1,1 +1,43 @@
-Behavior
+Behavior Interview
+  Interviewer Look for
+    8 signal areas
+      Scope
+      Ownership
+      Ambiguity
+      Perseverance
+      Conflict Resolution
+      Communication
+      Growth
+      Leadership
+    Company Value
+    Culture Assessment
+
+
+  Core Loop
+    Decode: how to understand what the interview is really asking for
+    Select:
+      How are you gonna build a story catalog from your past career experiences
+      And then when you're in the room with the interview, how you gonna choose which of those stories to share for which particular
+      Story Selection
+        Scope
+        Relevance
+        Recency
+        Uniqueness
+    Deliver
+      You gotta actually tell the story in a clear and compelling way
+      We can use CARL framework to structure your stories, which are:
+        Context
+        Actions
+        Result
+        Learning
+    Preparing Story
+      The 3 popular question
+        Tell me about yourself
+        Tell me about your favorite project
+        tell me about a conflict you resolved
+    Common Pitfall
+      The "We" Disease
+      Too much Context
+      Wrong stories
+  We should prepare for behavior bottom up starting with your own career and the accomplishments that you've achieved and then building story on top of that
+
