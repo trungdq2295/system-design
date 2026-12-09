@@ -1,0 +1,110 @@
+Deliver: Telling a good story
+  What is a good story?
+    Example: Tell em about a time when you persevered through an obstacle
+      Use the story build Risk AI agent
+        Context: At Cake Company, I noticed our risk team was drowning due to unblock ticket that they have to handle manually like 200~500 ticket per day and many of them were repetitive question
+        Action: I saw an opportunity to build an automate agent to handle these routine questions automatically
+          This would require me to preserve through multiple obstacles;
+            + Learning to build an agent from scratch
+            + Coordinating with other team such as Data Engineer, SRE
+        Result: After 1 month, we finally resolve it which help Risk Ops team to automatically handle those task
+        Learning: If I were doing this again, I would've verify with the support team all the rule they have in the earlier phase.
+  Simple Framework to deliver
+    STAR and CARL
+      STAR: Situation, Task, Action, Result
+      CARL: Context, Actions, Results, Learning
+      Why CARL?
+        Learnings signals growth and self-awareness that you've done, learning to improve
+        Situation and Task often blur together
+        Actions is plural - you did more than one thing
+  Context
+    You need to orient the interviewer
+      Who are you working with?
+      What is the situation?
+      Why does it matter?
+    Evaluation Framework
+      Company, team, and your role (if relevant)
+      The problem or opportunity - Most important
+      Why it mattered (stakes)
+      Keep it brief: 30-45seconds
+    Mistake to avoid
+      The project history lesson
+        You dont need to mention if the project got pending
+      Unnecessary org chart details
+      Explaining technology the interviewer knows
+        YOu dont need to say kafka ( a message streaming)
+        We're interviewing at tech company so let assume they already know what that is unless you're being asked to explain
+  Actions
+    The heart of your story
+      This is where signal lives
+      Use "I" statements consistently to make your contribution clearly
+      Include technical AND non-technical action
+        Such as communicate with technical people and non-technical people
+      Be specific: names, numbers, techniques
+      Show repeatable behaviors
+    What are good actions anyway?
+      Designing (product/architectural decision, alternatives considered)
+      Aligning (building consensus, stakeholder management, negotiation)
+      Communicating (documentation, presentations, difficult conversations)
+      Implementing (technical execution, resource allocation, risk mitigations)
+      Iterating (feedback loops, measurement, course corrections)
+      Testing & Debugging (QA processes, problem diagnosis, optimization)
+      Releasing ( Deployment strategies, monitoring, post-launch support)
+      Thinking & Deciding (cognitive work, analysis, strategic choices)
+  Result
+    Proving Impact
+      Include business, user, and team impact
+      Quantify when possible
+        What if we don't metric dashboard (this is supper common btw lol)
+          Compare the before and after the states
+          Use qualitative feedback (from PM or the user)
+          Reference time savings or effort reduction (such as develop time )
+          Describe what became possible after the release
+            For example: After this shift, we could test new feature on the mobile app without having a new build
+  Learning
+    Demonstrating Growth
+      What would you do differently?
+      What did you learn about yourself?
+      WHat did this experience teach you about the technology, process, or team work?
+      Avoid obvious or generic learning
+      Be honest about mistake
+        I should have pushed back on the scope earlier
+        Example: Story working with Brian
+        I know we couldn't meet the deadline with those feature but I didnt want to be the person saying no
+        Example: Burning out story on the last project
+  Adapting
+    When we receive a question, we need to our adapt our response to what the question ask
+    Remixing a Story
+      Same story can answer different questions
+        Like different movies trailers from the same film
+      Emphasize the requested signal early
+      Footnote other signal
+      Example: "Tell me about a time you influenced without authority"
+        - Emphasize: meeting with Risk Team, using data to drive decision, keeping stakeholder aligned with demos
+    Dialing in Detail
+      Read the room
+      Watch for sign you're losing them
+        For example: their eys glaze over or they're not asking follow-up questions
+      Include only enough detail to establish credibility
+        Adjust to interview background
+      Focus on decisions, not implementation specific
+      30s timer since you've taken an action
+    The table of contents technique
+      For multi-month project or multi-part answer, provide a roadmap upfornt
+        "This happened in 3 phases. Let me walk you through reach phase,.."
+        "I contributed in 4 key ways,..."
+      Help interviewer track your narrative
+      Especially valuable for senior candidate
+    Common Follows up question from interviewer
+      "What would you do differently?"
+        They're looking for a depth to understand and awareness of the mistake that you might have made
+      What was the hardest part
+        Typical question to dive deep technical
+      How did you measure success?
+        Mission and Metric lol
+      "What happened after"
+
+
+
+
+
