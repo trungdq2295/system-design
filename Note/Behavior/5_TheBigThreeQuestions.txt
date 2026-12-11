@@ -1,0 +1,90 @@
+Big 3 question
+  Tell me about yourself (TMAY)
+    TMAY Structure
+      Personal Summary (2-3 sentences)
+        Role, experience level, unique trait
+      Accomplishment (2-3 bullet points
+        Recent, high-impact work
+        Aligned with target role
+        Tease your core stories
+      Forward-looking statement (1-2 sentences)
+        Connect past to future
+        Why this role, why now
+    TMAY Mistakes to Avoid
+      History lession
+        "I started at company X, then moved to Y,..."
+      The childhood origin story
+        "I've been interested in computing since I Was 6..."
+      Less is not more
+        "I'm a senior engineer with 10 years experience"
+      Being negative
+        dont talk bad about your company
+    TMAY handle complex situation
+      Gap times
+        We can just say "during gap time, i took six month to upskill in my cloud architecture ..." to show them that you're active learning
+      Layoff
+        Due to changing economics, company cut the entire growth taem..
+      Short stins
+        "I've worked across early-stage startup, which accelerated my growth however the business doesnt work welll.."
+      So here you're, being honest, being forward looking, and being brief and then move on
+  Tell me about your favorite project
+    How to choose your favorite project?
+      Your flagship story
+        Optimize for 3 dimensions
+          Impact: Moved meaningful business metric
+          Scope: Substantial breadth or duration
+          Personal Contribution: You were a primary driver
+        If you can't score high on all 3, prioritize scope + personal contribution
+        It doesn't matter if it's phrased as "favorite" or "most impactful", respond with the same story
+  Tell me about a conflict you resolve
+    This question is important because:
+      Tech companies have a conflict-makes-us-better philosophy
+      "I don't have conflict with coworkers" is a red flag
+      Navigating conflict is a key indicator of seniority
+    Common conflict stories
+      Technical Disagreements
+        "My teammate wanted NoSQL, I pushed for PostgreSQL"
+      Prioritization conflict
+        Product wanted 3 features, I advocated for tech debt
+      Timeline pushback
+        Leadership wanted to ship immediately, I insisted on validation
+      Resource allocation
+        The infra team couldn't provision until Q@, so I found a workaround
+      Process changes
+        I wanted to introduce TypeScript but senior were concerned
+    Choosing a conflict story
+      High stakes
+        Scope of conflict indicates your level
+          Conflict over code isn't high value as system or architecture
+      Deeply involved
+        You did something to bring about resolution
+      You were right
+        Less Risky than stories when you were wrong
+    Conflict Resolution Actions to emphasize
+      Be assertive: speakup when the greater good is at stake
+      Go directly to the source: don't triangulate or hide behind management
+      Be intentional about communication: how and why you communicated
+      Remain emotionally in control: stay calm and professional
+      Stay focused on outcomes: prioritize organization over personal gain
+      Make data-driven decision: use facts, not politics
+      Maintain relationships: what was the result at the end
+    Avoid these conflict pitfalls
+      "I dont have conflict"
+      Stories where you were clearly wrong from the start
+      Villainizing others
+      Completely sanitizing the tension
+  Do you have any question for me?
+    Show genuine interest and engagement
+    Chance t learn about the role and evaluate fit
+    Prepare 2-3 questions for each interview types
+    Good question to ask
+      Role-specific
+        What does success look like in the first 90 days?
+      Team dynamic
+        How does the team handle disagreements on technical decision
+      Growth
+        What opportunities are there for learning and development
+      Challenges
+        What the biggest challenge the team is facing right now?
+      Culture
+        What do you personally enjoy most about working here?
