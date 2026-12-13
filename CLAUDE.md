@@ -1,8 +1,8 @@
 # System Design Repository
 
 Personal system-design study repo. Each top-level folder is one system, implemented for
-educational purposes (mostly Java/Spring Boot, some Go). `Note/` holds standalone theory
-notes (`.txt`) that are not tied to any single system.
+educational purposes (Java/Spring Boot for older systems, Go for newer ones). `Note/` holds
+standalone theory notes (`.txt`) that are not tied to any single system.
 
 ## Repository conventions
 
@@ -70,6 +70,33 @@ Notes on the template:
   contents and keep them after the core sections; never drop a core section to make room.
 - Systems that are diagram-only may use the short form: Table of contents with just
   *General info* and *System design*, plus those two sections.
+- For Go systems, the Technologies list starts with `* Go 1.24` instead of the Java and
+  Spring Boot lines, and Testing Solution lists the Go tools actually used (`go test`,
+  Testify, etc.).
+
+## Go systems
+
+New systems are written in Go unless stated otherwise. Their goal is to verify a design
+approach, not to be production-ready, so keep them small and lightweight.
+
+- One Go module per service, module path `github.com/trungdq2295/<service-name>`, Go 1.24
+  (matches `twitch-system`).
+- Simple clean architecture inside each service:
+
+  ```
+  <service>/
+    cmd/<service>/main.go    # wiring only: config, dependencies, start server
+    internal/domain/         # entities and repository/publisher interfaces, no imports of adapters
+    internal/usecase/        # business logic, depends on domain interfaces only
+    internal/adapter/        # http handlers, postgres/redis implementations of domain interfaces
+    Dockerfile
+  ```
+
+  Dependencies point inward: adapter imports usecase and domain, usecase imports domain,
+  domain imports nothing internal. Do not add extra layers (DTO mappers, service
+  registries, generic repositories) unless a system needs them.
+- Prefer the standard library (`net/http` with Go 1.22+ routing patterns, `log/slog`)
+  and few dependencies. Run everything with one `docker-compose.yml` at the system root.
 
 ## Requirement notes convention
 
@@ -93,8 +120,10 @@ raw — it records the reasoning, and the README records the outcome.
 - Missing `requirement.txt`: `proximity-system`, `url-shortener-system`, `youtube-system`,
   `consistent-hashing`, `locker-service`.
 - Missing `README.md`: `rate-limiter`, `consistent-hashing`, `locker-service`.
-- Missing `system.png`: `rate-limiter`, `consistent-hashing`, `locker-service`.
+- Missing `system.png`: `rate-limiter`, `consistent-hashing`, `locker-service`;
+  `proximity-system` names its diagram `proximity.png`.
 - `consistent-hashing` is code + notes only (`ConsistentHashing.java`, `.txt`);
   `locker-service` holds screenshots only. Both still need the standard three files.
-- Root `README.md` **List Systems** does not link `twitch-system`, `consistent-hashing`,
-  or `locker-service`.
+- Diagram-only folders holding just `img.png` (should be `system.png`, plus
+  `requirement.txt` and `README.md`): `dropbox`, `instagram`, `leetcode`, `ticket-master`,
+  `tinder`. `facebook-live-comment` is the same, with a Go implementation in progress.
