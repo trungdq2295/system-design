@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Comment Playground</title>
+<style>
+  :root {
+    --bg: #f4f5f7; --panel: #fff; --text: #1c1e21; --muted: #65676b; --border: #dddfe2;
+    --accent: #1877f2; --ok: #31a24c; --warn: #e4a11b; --bad: #e41e3f; --mine: #e7f3ff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #18191a; --panel: #242526; --text: #e4e6eb; --muted: #b0b3b8; --border: #3a3b3c;
+      --accent: #2d88ff; --mine: #263951;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.4 system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+  header { padding: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+  h1 { font-size: 18px; margin: 0; }
+  header p { margin: 4px 0 0; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; padding: 0 16px 16px; }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; display: flex; flex-direction: column; height: 520px; }
+  .head { padding: 10px 12px; border-bottom: 1px solid var(--border); display: grid; gap: 8px; }
+  .row { display: flex; gap: 6px; align-items: center; }
+  .row > input, .row > select { flex: 1; min-width: 0; }
+  input, select, button { font: inherit; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--panel); color: var(--text); }
+  button { cursor: pointer; background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.secondary { background: transparent; color: var(--text); border-color: var(--border); }
+  .status { font-size: 12px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--bad); }
+  .dot.on { background: var(--ok); } .dot.wait { background: var(--warn); }
+  .comments { flex: 1; overflow-y: auto; padding: 8px 12px; display: flex; flex-direction: column; gap: 6px; }
+  .c { padding: 6px 10px; border-radius: 12px; background: var(--bg); max-width: 100%; word-wrap: break-word; }
+  .c.mine { background: var(--mine); }
+  .c.replayed { outline: 1px dashed var(--warn); }
+  .c b { font-size: 12px; } .c small { color: var(--muted); font-size: 11px; margin-left: 4px; }
+  .sys { color: var(--muted); font-size: 12px; text-align: center; }
+  form { display: flex; gap: 6px; padding: 10px 12px; border-top: 1px solid var(--border); }
+  form input { flex: 1; min-width: 0; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Live Comment Playground</h1>
+    <p>Each panel is one viewer. Post in any panel and watch it reach the others. Dashed comments were replayed after a reconnect.</p>
+  </div>
+  <button id="add">+ Add viewer</button>
+</header>
+<main class="grid" id="grid"></main>
+
+<template id="panel-tpl">
+  <section class="panel">
+    <div class="head">
+      <div class="row">
+        <input class="name" placeholder="your name">
+        <input class="video" placeholder="video id">
+      </div>
+      <div class="row">
+        <select class="target">
+          <option value="">via gateway (hash videoId)</option>
+          <option value="/rt/realtime-1">direct: realtime-1</option>
+          <option value="/rt/realtime-2">direct: realtime-2</option>
+        </select>
+        <button class="toggle secondary">Disconnect</button>
+        <button class="remove secondary" title="Remove viewer">✕</button>
+      </div>
+      <div class="status"><span class="dot"></span><span class="status-text">disconnected</span></div>
+    </div>
+    <div class="comments"></div>
+    <form><input class="msg" placeholder="Write a comment…" autocomplete="off"><button>Send</button></form>
+  </section>
+</template>
+
+<script>
+const grid = document.getElementById('grid');
+const tpl = document.getElementById('panel-tpl');
+const names = ['Alice', 'Bob', 'Carol', 'Dave', 'Erin', 'Frank'];
+let count = 0;
+
+function addViewer(target) {
+  const el = tpl.content.firstElementChild.cloneNode(true);
+  const $ = (s) => el.querySelector(s);
+  $('.name').value = names[count++ % names.length];
+  $('.video').value = 'demo';
+  $('.target').value = target || '';
+
+  let es = null, lastId = 0, replaying = false;
+  const seen = new Set();
+
+  const setStatus = (state, text) => {
+    $('.dot').className = 'dot ' + state;
+    $('.status-text').textContent = text;
+  };
+  const sys = (text) => {
+    const d = document.createElement('div');
+    d.className = 'sys'; d.textContent = text;
+    $('.comments').append(d); scroll();
+  };
+  const scroll = () => { const c = $('.comments'); c.scrollTop = c.scrollHeight; };
+
+  function connect() {
+    disconnect(true);
+    const video = $('.video').value.trim();
+    if (!video) return;
+    const qs = lastId ? `?lastEventId=${lastId}` : '';
+    replaying = lastId > 0;
+    setStatus('wait', 'connecting…');
+    es = new EventSource(`${$('.target').value}/v1/videos/${encodeURIComponent(video)}/comments/stream${qs}`);
+
+    es.addEventListener('connected', (e) => {
+      const { instance } = JSON.parse(e.data);
+      setStatus('on', `connected to ${instance} · video "${video}"`);
+      sys(`joined via ${instance}`);
+      setTimeout(() => { replaying = false; }, 300);
+    });
+    es.addEventListener('comment', (e) => {
+      const c = JSON.parse(e.data);
+      if (seen.has(c.id)) return;
+      seen.add(c.id);
+      lastId = Math.max(lastId, c.id);
+      const d = document.createElement('div');
+      d.className = 'c' + (c.authorId === $('.name').value ? ' mine' : '') + (replaying ? ' replayed' : '');
+      d.innerHTML = '<b></b><small></small><div></div>';
+      d.querySelector('b').textContent = c.authorId;
+      d.querySelector('small').textContent = `#${c.id} · ${new Date(c.createdAt).toLocaleTimeString()}`;
+      d.querySelector('div').textContent = c.content;
+      $('.comments').append(d); scroll();
+    });
+    es.onerror = () => setStatus('wait', 'reconnecting… (browser retries with Last-Event-ID)');
+    $('.toggle').textContent = 'Disconnect';
+  }
+
+  function disconnect(silent) {
+    if (!es) return;
+    es.close(); es = null;
+    setStatus('', 'disconnected');
+    $('.toggle').textContent = 'Reconnect';
+    if (!silent) sys(`disconnected after #${lastId || 0}`);
+  }
+
+  $('.toggle').onclick = () => (es ? disconnect() : connect());
+  $('.remove').onclick = () => { disconnect(true); el.remove(); };
+  const restart = () => { lastId = 0; seen.clear(); $('.comments').innerHTML = ''; connect(); };
+  $('.video').onchange = restart;
+  $('.target').onchange = () => connect();
+
+  $('form').onsubmit = async (e) => {
+    e.preventDefault();
+    const content = $('.msg').value.trim();
+    if (!content) return;
+    $('.msg').value = '';
+    const res = await fetch(`/v1/videos/${encodeURIComponent($('.video').value.trim())}/comments`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ authorId: $('.name').value.trim() || 'anonymous', content }),
+    });
+    if (!res.ok) sys(`post failed: ${res.status} ${(await res.json().catch(() => ({}))).error || ''}`);
+  };
+
+  grid.append(el);
+  connect();
+}
+
+document.getElementById('add').onclick = () => addViewer();
+addViewer('/rt/realtime-1');
+addViewer('/rt/realtime-2');
+addViewer('');
+</script>
+</body>
+</html>

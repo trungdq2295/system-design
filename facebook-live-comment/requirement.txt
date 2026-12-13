@@ -1,0 +1,34 @@
+Design Facebook Live Comment
+Functional Requirement
+1/ Viewers can post a comment on a live video
+2/ Viewers see new comments on the video they watch in near real time
+3/ Viewers can see comments posted before they joined (load older comments)
+
+Non-Function Requirement
+1/ Low latency: a comment reaches other viewers in < 200ms
+2/ Scale: millions of concurrent viewers, a hot video can have 1M+ viewers
+3/ Availability over consistency: a viewer can miss or see a comment late, posting must not fail
+4/ Comments are durable once the post request succeeds
+
+Open discussion
+1/ Push or pull for new comments
+  + polling: simple, but wasted requests and higher latency
+  + websocket: two-way, but we only need server -> client
+  + SSE: one-way over plain HTTP, auto reconnect with Last-Event-ID -> pick SSE
+2/ How does a comment reach the realtime server that holds the viewer's connection
+  + Approach 1, coordination service (ZooKeeper): comment service asks which server holds viewers of videoId
+    - connections open and close all the time, ZooKeeper is not built for that write rate
+    -> keep connection map inside each realtime server, ZooKeeper only knows healthy servers
+    - needs load balancer to route viewers by hash(videoId) so the mapping is predictable
+    - a hot video does not fit one server -> must send to many servers anyway
+  + Approach 2, pub/sub: comment service publishes, realtime servers subscribe
+    - Kafka consumer group gives each message to ONE instance -> wrong for broadcast
+    + Redis Pub/Sub, one channel per video: subscribe on first viewer, unsubscribe on last -> no filtering
+    + combine with load balancer hash(videoId) so each server holds few distinct videos
+  -> Approach 2 with Redis Pub/Sub + consistent hash routing
+3/ Redis Pub/Sub delivers at most once
+  -> comment id sorts by time (bigserial here, Snowflake/ULID at scale)
+  -> on reconnect, SSE sends Last-Event-ID, server loads comments after it from DB
+4/ Save to DB first, then publish. Publish failure only logs: comment is durable and recovered on reconnect
+5/ Slow viewer: per-viewer buffer, drop comments when full instead of blocking the broadcast
+6/ Hot video with huge comment rate: sample or batch comments to viewers (not implemented)

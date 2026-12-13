@@ -126,4 +126,4 @@ raw — it records the reasoning, and the README records the outcome.
   `locker-service` holds screenshots only. Both still need the standard three files.
 - Diagram-only folders holding just `img.png` (should be `system.png`, plus
   `requirement.txt` and `README.md`): `dropbox`, `instagram`, `leetcode`, `ticket-master`,
-  `tinder`. `facebook-live-comment` is the same, with a Go implementation in progress.
+  `tinder`.

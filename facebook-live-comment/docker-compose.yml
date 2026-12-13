@@ -1,0 +1,56 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: comment
+      POSTGRES_PASSWORD: comment
+      POSTGRES_DB: comment
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U comment"]
+      interval: 2s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      retries: 20
+
+  comment-service:
+    build: ./comment-service
+    environment:
+      DATABASE_URL: postgres://comment:comment@postgres:5432/comment
+      REDIS_ADDR: redis:6379
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  realtime-1:
+    build: ./realtime-service
+    environment: &realtime-env
+      INSTANCE_ID: realtime-1
+      REDIS_ADDR: redis:6379
+      COMMENT_SERVICE_URL: http://comment-service:8080
+    ports: ["8091:8080"]
+    depends_on:
+      redis: { condition: service_healthy }
+
+  realtime-2:
+    build: ./realtime-service
+    environment:
+      <<: *realtime-env
+      INSTANCE_ID: realtime-2
+    ports: ["8092:8080"]
+    depends_on:
+      redis: { condition: service_healthy }
+
+  nginx:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./ui:/usr/share/nginx/html:ro
+    ports: ["8090:80"]
+    depends_on: [comment-service, realtime-1, realtime-2]
