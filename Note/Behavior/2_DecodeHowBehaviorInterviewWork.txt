@@ -1,0 +1,133 @@
+Decode How Behavior Interview work
+  Why the decode step is so important?
+    Interviewers are forecaster
+      When you answer the question, the interviewer is listening to your story to predict your future performance
+    How do behavioral interviewers assess you anyway?
+      They use 3 different framework:
+        Signal Areas
+        Company Values
+        Cultural Assessment
+      Evaluation Framework
+        Signal Areas
+          Usually it existed in those 8 buckets:
+            Scope
+            Ownership
+            Ambiguity
+            Perseverance
+            Conflict Resolution
+            Communication
+            Growth
+            Leadership
+        Company Values
+          The thing that the company expected from an candidate
+            Axon's core value as an example
+        Culture Assessment
+    How interview assess you?
+      Question Types
+        "Tell me about a time ..." -> Typical question to remind you from success achievement in your pass
+        Hypotheticals
+        Values
+      Example
+        "What was your most ambiguous project"
+          Signal Areas: Ambiguity (perseverance, growth)
+          Company Value:
+            Open AI has value "find a way"
+          Cultural Assessment: "Move fast and break things" vs "Belt and suspenders (careful)"
+          My story: "When i receive a tech-debt, where i need to enhance the ekyc transaction into semi-onboarding"
+  Signal Area
+    Scope
+      Impact, Complexity and Seniority
+      Story choice
+      Breadth of actions
+        People also assess the detail that you mention in each story such as technical compelxity level, whether you took  or nontechnical actions like planning
+      Timescale
+        How long the project took
+      Quality of reflection
+        Interview also assesses that insight you learned after each of the project that you talk about what you would do differently
+    Ownership
+      You commit, take action and delivery
+      Example question
+        "Tell me about a time you solved a problem that wasn't your responsibility"
+        "Describe how you've measured and tracked the success of your initiatives"
+      Proactives identifying and solving the problem
+      Driving solution end-to-ends
+      Business-oriented and data-driven
+    Ambiguity
+      Example question
+        "Describe a time when you have to work with unclear requirements"
+        "Tell me about a project where the requirement kept changing throughout development"
+      Breaking down vague problem and creating clarity
+      Progressing with incomplete information
+      Making reasonable assumptions and validating them
+      Two biggest misses
+        1. How they actually brought clarity to the ambiguity
+        2. How they later validated those assumption
+    Perseverance
+      It is about what you do when things get hard because things always do lol
+      Example question
+        "Tell me about a project that hit major obstacles"
+        "When have you had to cancel a project and why"
+      Sustained effort through difficulties
+        Such as how to overcome this
+      Trying multiple approaches when the first doesn't work
+        Senior always think there's multiple approach for a single problem
+      Maintaining momentum and team morale
+      Remember, sometimes giving up is also an option
+    Conflict Resolution
+      Tech company always refer healthy conflict
+      Example
+        "Describe a conflict with a teammate and how you resolved it"
+          -> My Story: My story on implement retrive user information based on userId and Chloe advice to get email from token and then additional query to database to get userId instead of sending userId directly
+        "Tell me about a time you got something from someone who didn't want to give it to you"
+      Productively navigating disagreements
+      Initiating difficult conversation
+      Finding  win-win solutions and maintaining relationships
+    Communication
+      This is the most important signal areas
+      Example
+        "Explain something technical to a non-technical audience"
+        "Tell me about a time you had to a miscommunication"
+      Clear, effective interaction across different context
+      Adapting style for different audience
+      Proactive information shaking
+    Growth
+      Is about somebody growth overtime
+      Example Question
+        Tell me about a mistake you made
+          My story: burnt out at axon
+        Describe a time you got critical feedback
+          My story: reviewing code
+        Tell me about a time when you had to learn something new to complete a task
+          My story
+      Self-awareness and learning ability
+      Acknowledging mistakes honestly
+      Extract lessons and acting on feedback
+      Two biggest misses
+        1. Choosing a failure that's not really a failure
+        2. Describing a mistake you made that should have been obvious at your level
+          Example: you shipped something to production without testing and notice a bug (this is ofc an obvious mistake bro lol)
+          So it's like you know it will happen but you still choose to do it
+    Leadership
+      Example
+        Tell me about a time you influenced without authority
+          My story: advice my engineer to know how to estimation such as breaking down the task
+        Describe how you've mentored other engineers
+      Influencing others and driving outcomes
+      Building consensus and mentoring others
+      Representing your team effectively
+  Job-Specific Context
+    Basic
+      Remember the job description
+        such as what kind of engineer they're looking for
+      Also company values
+        such as what kind of tính cách that the engineer have
+  Culture Assessment
+    How you approach authority and hierarchy
+    How you communicate impact and result
+    Your relationship with speed vs quality
+    Sensitive to failure
+
+
+
+
+

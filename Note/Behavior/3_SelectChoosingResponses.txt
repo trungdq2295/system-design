@@ -1,0 +1,121 @@
+Select Choosing Responses
+  A complete Story Catalog
+    Core stories
+      Highest scope
+      Demonstrate multiple signal areas
+      Your "greatest hits"
+    Additional Stories
+      Fill gaps in signal area coverage
+      Provide variety and uniqueness
+    Finding your core stories
+      Start with the ones you remember
+        Example:
+          The story you got burnt out in axon
+          The story you got overwhelmed reviewed code by anh Brian
+      Review these common stories
+        High-impact project
+        Challenging situations
+        Leadership moment
+        Learning experiences
+        Career transitions
+    Example Core Stories: Senior
+      Originated and drove execution for a multi-month project
+      Migrated a legacy system
+      Designed and implemented a new API that reduce response time and re-use by multiple teams
+      Resolved a complex technical debt issue
+        Example: Resolve technical debt in
+  Start your Catalog
+    Core Stories
+      Follow framework CARL
+        Context: The situation and your role
+        Actions: What you did ( repeatable behavior )
+        Result: Measurable outcome and impact
+        Learnings: What you'd do differently
+      Signal Areas: Which areas this story demonstrates
+        Company core values
+    Additional Stories
+      Review your stories for missing signal areas
+      Brainstorm additional stories to cover missing areas
+      For example:
+        For conflict resolution:
+          When did I most strongly disagree with my manager or a teammate
+          When I have to work with somebody very difficult
+        For growth:
+          What's the biggest mistake that I've made and what happened next?
+          When did I have to learn something completely new under pressure?
+    The goal is breadth where you want to be able answer the story that they asked you and you're prepared
+  Choosing your stories
+    The 4 selection criteria in the right order: Scope, Relevance, Uniqueness, Recency
+      Scope
+        Choose the one with largest scope that you operated in
+        Breadth of actions (planning + executing + communicating)
+        Timescale
+        Technical and organizational Complexity
+        Impact
+        Show the high-water mark of your capability
+      Relevance
+        The story has to match the signal that they're looking for in
+        Must deliver the requested signal
+        Consider company, role, and interviewer context
+        Example: "Tell me about your failure"
+          My story: Share them about your task when you deploy an monitor query
+       Uniqueness
+        If you have multiple stories that're equally strong, choose the one that we haven't talked yet
+        More important as the interviewer progress
+      Recency
+        Recent happened stories carry more weight than the old one
+        Avoid stories from 6+ years ago (unless you're very senior)
+          Dont sacrifice scope or relevance just for variety
+    Why this priority order matters?
+      Scope over relevance
+        "Tell me about your favorite project" doesn't mean your actual favorite project
+      Scope over Recency
+        Your peak capabilities matter more than currency
+      Relevance over Recency
+        Better to tell an older story that's on-target
+      Uniqueness increases in importance as interview progresses
+    Some challenging question
+      Tell me about your most impactful project
+      Tell me about a conflict
+      Tell me about a weakness or failure
+  Common Selection Challenges
+    You have multiple stories that seem good
+    When you have only weak matches
+    Should you choose personal or school stories?
+  Multiple Stories to Choose
+    Use the Menu techniques
+      When you have multiple strong stories, you can ask  the interviewer to choose it like
+        "I could tell you about 2 different conflict resolution approaches. One involved a disagreement with another engineering team about architecture and another was about resource allocation with my manager. Which would be more useful for you to hear?"
+        This gonna help you to know what they want to hear instead of your guess
+      Don't overuse this btw lol
+  What if we don't have relevant stories?
+    Tell the story and get as close as possible but be clear what you done in there
+    Be honest if you truly have nothing
+    Reframe as a hypothetical question
+    Never lie or fabricate
+  Prefer Work Stories
+    Always prefer work-related stories
+  Value Question
+    Example
+      What is your approach to using AI
+      How do yo prioritize features
+    Provide a framework, then an example
+      It's like a mental model you use when you appraoch an problem
+    Framework shows systematic thinking
+    Example grounds the abstract
+  Hypothetical Questions
+    "What would you do if a project was behind schedule?"
+    Similar to Value question but it's like a question to test how you approach an problem
+    Remember: always clarify the problem
+      Like: Is this project large team? or it just me ?
+        Do I have the authority to hire other people
+        Or do I even have time to hire other people lol
+    Provide a framework
+    Share a related story from your last story
+  Excercise
+    Build your story catalog
+      Use the journaling questions
+      Identify 3-5 core stories
+      Identify 5-7 additional stories
+      Organize in a table by signal area
+      Include: Context, Action, Results, Learnings, Signal Areas
